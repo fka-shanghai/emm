@@ -10,7 +10,7 @@ import 'menubar_book_info.dart';
 /// DragToMoveArea でラップしてドラッグによるウィンドウ移動を可能にする。
 ///
 /// レイアウト:
-///   左: アプリアイコン（Icons.book）+ 「emm」テキスト
+///   左: アプリアイコン（assets/icons/emm_icon.png）+ 「emm」テキスト
 ///   中央: MenuBarBookInfo ウィジェット（既存）
 ///   右: MetaSearchButton + 最小化・最大化・閉じるボタン（window_manager API 使用）
 ///
@@ -27,10 +27,14 @@ class CustomTitleBar extends StatelessWidget {
           children: [
             // 左側: アプリアイコン + アプリ名
             const SizedBox(width: 8),
-            const Icon(Icons.book, size: 18),
+            Image.asset(
+              'assets/icons/emm_icon.png',
+              width: 18,
+              height: 18,
+            ),
             const SizedBox(width: 6),
             const Text(
-              'emm',
+              'EMM',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(width: 8),
